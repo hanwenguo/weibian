@@ -185,7 +185,7 @@ fn generate_file_content(title: &EcoString, ident: &EcoString) -> EcoString {
   // lang: \"en\",
   // taxon: none,
   // toc: true,
-  // hide-numbering: false,
+  // disable-numbering: false,
   // enable-toc: true,
   // show-metadata: true, 
   // authors: [],
@@ -230,7 +230,8 @@ fn rewrite_index(file_name: &EcoString, config: &NewConfig) -> StrResult<()> {
         .open(index_file_path)
         .map_err(|_| EcoString::from("Could not open index file"))?;
 
-    index_file.write(contents.as_bytes())
+    index_file
+        .write(contents.as_bytes())
         .map_err(|_| EcoString::from("Could not write to index file"))?;
 
     Ok(())
@@ -246,6 +247,9 @@ pub fn new(command: &NewCommand, config: &WeibianConfig) -> StrResult<()> {
             let file_name = generate_file_name(&title, &ident);
             let contents = generate_file_content(&title, &ident);
             generate_file(&file_name, &contents, &ncfg)?;
+            println!(
+                "New note created!\nIdentifier: {ident}\nTitle: {title}\nFile Name: {file_name}"
+            );
             rewrite_index(&file_name, &ncfg)?;
             Ok(())
         }
@@ -255,6 +259,9 @@ pub fn new(command: &NewCommand, config: &WeibianConfig) -> StrResult<()> {
                 let file_name = generate_file_name(&title, &ident);
                 let contents = generate_file_content(&title, &ident);
                 generate_file(&file_name, &contents, &ncfg)?;
+                println!(
+                    "New note created!\nIdentifier: {ident}\nTitle: {title}\nFile Name: {file_name}"
+                );
                 rewrite_index(&file_name, &ncfg)?;
                 Ok(())
             } else {
