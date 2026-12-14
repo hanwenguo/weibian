@@ -248,7 +248,7 @@ pub fn new(command: &NewCommand, config: &WeibianConfig) -> StrResult<()> {
             let contents = generate_file_content(&title, &ident);
             generate_file(&file_name, &contents, &ncfg)?;
             println!(
-                "New note created!\nIdentifier: {ident}\nTitle: {title}\nFile Name: {file_name}"
+                "New note created!\n- Identifier: {ident}\n- Title: {title}\n- File Name: {file_name}"
             );
             rewrite_index(&file_name, &ncfg)?;
             Ok(())
@@ -260,7 +260,7 @@ pub fn new(command: &NewCommand, config: &WeibianConfig) -> StrResult<()> {
                 let contents = generate_file_content(&title, &ident);
                 generate_file(&file_name, &contents, &ncfg)?;
                 println!(
-                    "New note created!\nIdentifier: {ident}\nTitle: {title}\nFile Name: {file_name}"
+                    "New note created!\n\n- Identifier: {ident}\n- Title: {title}\n- File Name: {file_name}"
                 );
                 rewrite_index(&file_name, &ncfg)?;
                 Ok(())
