@@ -7,6 +7,7 @@ mod error;
 mod terminal;
 mod tfp_server;
 mod watch;
+mod new;
 
 use std::{cell::Cell, io, io::Write, process::ExitCode, sync::LazyLock};
 
@@ -53,6 +54,10 @@ fn dispatch() -> StrResult<()> {
         Command::Watch(command) => {
             let config = crate::config::load_config(ARGS.global.config_file.as_deref())?;
             crate::watch::watch(command, &config)?;
+        }
+        Command::New(command) => {
+            let config = crate::config::load_config(ARGS.global.config_file.as_deref())?;
+            crate::new::new(command, &config)?;
         }
         Command::TfpServer(command) => {
             crate::tfp_server::run(&command.root, ARGS.global.config_file.as_deref())?
