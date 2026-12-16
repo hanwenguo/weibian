@@ -4,7 +4,7 @@ version = "2.1.0-rc.1"
 edition = "2024"
 
 [[bin]]
-name = "swb"
+name = "wb"
 path = "src/main.rs"
 
 [features]
