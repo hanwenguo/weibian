@@ -2,10 +2,6 @@
 #import "./@@0008--writing-in-weibian.typ.typ"
 #import "./@@0009--use-emacs-denote-package-to-write-in-weibian.typ.typ"
 #import "./@@000A--weibian-blog.typ.typ"
-#import "./@@2ULC--Sup.typ.typ"
-#import "./@@5CQ7--Sup.typ.typ"
-#import "./@@PGJS--Sup.typ.typ"
-#import "./@@ZESJ--Sup.typ.typ"
 #import "./@@hanwenguo==Person--hanwen-guo.typ.typ"
 #import "./@@index==Software--weibian.typ.typ"
 #import "./blog/@@0000--design-thoughts-of-weibian.typ.typ"
@@ -15,6 +11,5 @@
 #import "./blog/@@0004--markdown-is-not-suitable-for-scientific-content-producing.typ.typ"
 #import "./blog/@@0005--pure-latex-is-not-suitable-for-scientific-content-producing.typ.typ"
 #import "./blog/@@000B--typst-is-an-awkward-choice-for-static-site-generators-yet.typ.typ"
-#import "./@@OQTX--Sup.typ.typ"
 
 #asset("css/weibian.css", read("./public/css/weibian.css"))
