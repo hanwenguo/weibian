@@ -217,7 +217,7 @@ fn rewrite_index(file_name: &EcoString, config: &NewConfig) -> StrResult<()> {
     files.iter().for_each(|file_name| {
         contents.push_str("#include \"./");
         contents.push_str(file_name);
-        contents.push_str(".typ\"\n");
+        contents.push_str("\"\n");
     });
     contents.push_str("\n#asset(\"css/weibian.css\", read(\"./public/css/weibian.css\"))");
 
