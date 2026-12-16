@@ -215,7 +215,7 @@ fn rewrite_index(file_name: &EcoString, config: &NewConfig) -> StrResult<()> {
     files.push(file_name.to_string());
     let mut contents = EcoString::from("");
     files.iter().for_each(|file_name| {
-        contents.push_str("#import \"./");
+        contents.push_str("#include \"./");
         contents.push_str(file_name);
         contents.push_str(".typ\"\n");
     });
